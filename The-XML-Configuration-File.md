@@ -1,4 +1,3 @@
-# The XML Configuration File
 A sample XML input file, MARunScheduler.xml is provided with the download and you can modify this to fit your scheduling needs. Each XML file used with MARunScheduler can be configured differently and you can have many different schedules with different XML files.
 
 ## MARunScheduler element
