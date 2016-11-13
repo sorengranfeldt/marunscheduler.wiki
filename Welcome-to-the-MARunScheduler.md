@@ -7,6 +7,3 @@ The MASequencer from the MIIS 2003 Resource Tool Kit is not compatible with FIM 
 
 The 'filename' specifies the path of the XML input file which contains the details of the management agents to be sequenced. You can obtain more information on TechNet about how you define and configure Run Profiles.
 
-Read more about -
-
-* [The XML Configuration file|The XML Configuration file]
