@@ -9,11 +9,11 @@ The MARunScheduler tag must be the root element of each configuration file.
 </MARunScheduler>
 ```
 
-* _LogFile_: The attribute 'LogFile' to root element MARunScheduler is mandatory. The LogFile attribute value can be either an absolute path for the log file or just the log file name. You can have date and time inserted by using the {0} format provider, i.e. {0:yyyyMMdd} will be replaced by 2012-02-17 (for more options, please see [url:http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx]).
+* _LogFile_: The attribute 'LogFile' to root element MARunScheduler is mandatory. The LogFile attribute value can be either an absolute path for the log file or just the log file name. You can have date and time inserted by using the {0} format provider, i.e. {0:yyyyMMdd} will be replaced by 2012-02-17 (for more options, please see http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx).
 * _Console_: The 'Console' attribute is mandatory and valid values for Console attribute are "true" and "false" (case-sensitive).
 * _EnableLogging_: This attribute specifies whether or not logging is done. You can set this to 'true' or 'false' (case-sensitive) to enable/disable logging. 
 
-## !! Thread element
+## Thread element
 At least one Thread element should be present within MARunScheduler.
 
 ```xml
@@ -30,7 +30,7 @@ At least one Thread element should be present within MARunScheduler.
 
 You can run another instance of MARunScheduler with a different configuration file if you want to combine the two.
 
-## !! Item element
+## Item element
 At least one Item element should be present within a Thread. Each Item element specifies information on running on Run Profile.
 
 ```xml
