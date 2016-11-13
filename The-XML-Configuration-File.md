@@ -1,25 +1,27 @@
 # The XML Configuration File
 A sample XML input file, MARunScheduler.xml is provided with the download and you can modify this to fit your scheduling needs. Each XML file used with MARunScheduler can be configured differently and you can have many different schedules with different XML files.
 
-!! MARunScheduler element
+## MARunScheduler element
 The MARunScheduler tag must be the root element of each configuration file.
 
-`<MARunScheduler Console="true" LogFile="MARunScheduler-{0:yyyyMMdd}.log" EnableLogging="true">`
-  `...`
+```xml
+<MARunScheduler Console="true" LogFile="MARunScheduler-{0:yyyyMMdd}.log" EnableLogging="true">`
+  ...
 </MARunScheduler>
+```
 
 * _LogFile_: The attribute 'LogFile' to root element MARunScheduler is mandatory. The LogFile attribute value can be either an absolute path for the log file or just the log file name. You can have date and time inserted by using the {0} format provider, i.e. {0:yyyyMMdd} will be replaced by 2012-02-17 (for more options, please see [url:http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx]).
 * _Console_: The 'Console' attribute is mandatory and valid values for Console attribute are "true" and "false" (case-sensitive).
 * _EnableLogging_: This attribute specifies whether or not logging is done. You can set this to 'true' or 'false' (case-sensitive) to enable/disable logging. 
 
-!! Thread element
+## !! Thread element
 At least one Thread element should be present within MARunScheduler.
 
-{code:xml}
+```xml
 <Thread LoopIndefinitely="false" RepeatCount="1" Name="AD" RunAfter="01:00" RunBefore="23:59" RunOnDays="Mon Tue Wed Thu Fri">
   ...
-</Thread> 
-{code:xml}
+</Thread>
+```
 
 * _Name_: The attribute 'Name' to the Thread is optional, however, it should be an alphanumeric value and should not start with a number.
 * _RepeatCount_: The 'RepeatCount' attribute value, however, is mandatory and should be a non-negative value in the range of 0 to 2,147,483,647. Specify RepeatCount="3" to Thread element, if you want to repeat the thread processing 3 times. If no RepeatCount is specified then the Thread will not be processed.
@@ -29,10 +31,10 @@ At least one Thread element should be present within MARunScheduler.
 
 You can run another instance of MARunScheduler with a different configuration file if you want to combine the two.
 
-!! Item element
+## !! Item element
 At least one Item element should be present within a Thread. Each Item element specifies information on running on Run Profile.
 
-{code:xml}
+```xml
 <Item RunAfter="10:00" RunBefore="16:00" RunOnDays="Mon Fri">
   <Preprocessing>C:\Temp\Pre.cmd</Preprocessing>
   <PreprocessingArguments>/f:user</PreprocessingArguments>
@@ -52,7 +54,7 @@ At least one Item element should be present within a Thread. Each Item element s
     <MaximumPendingExportDeletes>100</MaximumPendingExportDeletes>
   </ThresholdLimits>
 </Item>
-{code:xml}
+```
 
 * _RunAfter/RunBefore_: The attributes 'RunAfter' and 'RunBefore' (optional) allows you to specify a time interval where you want this run profile to execute. If not specified, the profile will execute at all times. This option can be used to combine delta runs and full runs in the same configuration file and run these at different times throughout the day.
 * _RunOnDays_: This attribute allows you to specify which weekdays this run profile should execute. Valid day strings are three letter abbreviations, i.e. 'Sun' or 'Mon' or complete weekday names, i.e. 'Thursday' or 'Saturday'. You can specify multiple days, i.e. 'Mon Tue Fri'. If no value is specified the run profile is executed on all weekdays.
@@ -70,14 +72,14 @@ At least one Item element should be present within a Thread. Each Item element s
 
 In the Postprocessing command and the PostprocessingArgument, the special string *MA_RUN_RESULT* is replaced by the actual MA run result return string before being called. If the Preprocessing or the Postprocessing commands return a non-zero error code, then the thread stops.
 
-!! ClearRunHistory element
+## ClearRunHistory element
 Old Run profile histories can be cleared using MARunScheduler. This will be done after all threads have finished. 
 
-{code:xml}
+```xml
 <ClearRunHistory>
   <ClearRuns>true</ClearRuns>
   <AgeInMinutes>1440</AgeInMinutes>
 </ClearRunHistory>
-{code:xml}
+```
 
 The parameter 'ClearRuns' specifies whether clearing of old run histories is done or not (set to 'true' and 'false' (case-sensitive)) The parameter 'AgeInMinutes' specifies how old (in minutes) a run profile has to be for it to be deleted, i.e. a value of 1440 will delete all run histories that are more than a day old (60 minutes x  24 hours = 1440 minutes).
