@@ -17,7 +17,7 @@ The MARunScheduler tag must be the root element of each configuration file.
 At least one Thread element should be present within MARunScheduler.
 
 ```xml
-<Thread LoopIndefinitely="false" RepeatCount="1" Name="AD" RunAfter="01:00" RunBefore="23:59" RunOnDays="Mon Tue Wed Thu Fri">
+<Thread LoopIndefinitely="false" RepeatCount="1" Name="AD" RunAfter="01:00" RunBefore="23:59" RunOnDays="Mon Tue Wed Thu Fri" WaitMinutes="0">
   ...
 </Thread>
 ```
@@ -27,6 +27,7 @@ At least one Thread element should be present within MARunScheduler.
 * _RunAfter/RunBefore_: The attributes 'RunAfter' and 'RunBefore' (optional) allows you to specify a time interval where you want the run profiles in this thread to execute. If not specified, the thread will execute at all times. These options can be used to add more granularity in the same configuration file.
 * _RunOnDays_: This attribute allows you to specify which weekdays this thread executes. Valid day strings are three letter abbreviations, i.e. 'Sun' or 'Mon' or complete weekday names, i.e. 'Thursday' or 'Saturday'. You can specify multiple days, i.e. 'Mon Tue Fri'. If no value is specified the thread is executed on all weekdays. 
 * _LoopIndefinitely_: The attribute 'LoopIndefinitely' can be set to 'true' to make a thread loop continuously until it's stopped / killed. This option is nice when you want to run against a system all the time. If you combine this with the Item option 'OnlyRunIfPendingExports', you can have a near real time export experience against a system. Setting this option to true, overrides the 'RepeatCount' option. Please note that configurations using this option can not use the ClearRunHistory (see below) also as thread will never finish and get to the clearing of run history.
+* _WaitMinutes_: The 'WaitMinutes' value (optional) should be a non-negative integer value in the range of 0 to 120 which pauses the thread between iterations.
 
 You can run another instance of MARunScheduler with a different configuration file if you want to combine the two.
 
