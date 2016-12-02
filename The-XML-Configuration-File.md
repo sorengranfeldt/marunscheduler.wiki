@@ -12,6 +12,7 @@ The MARunScheduler tag must be the root element of each configuration file.
 * _LogFile_: The attribute 'LogFile' to root element MARunScheduler is mandatory. The LogFile attribute value can be either an absolute path for the log file or just the log file name. You can have date and time inserted by using the {0} format provider, i.e. {0:yyyyMMdd} will be replaced by 2012-02-17 (for more options, please see http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx).
 * _Console_: The 'Console' attribute is mandatory and valid values for Console attribute are "true" and "false" (case-sensitive).
 * _EnableLogging_: This attribute specifies whether or not logging is done. You can set this to 'true' or 'false' (case-sensitive) to enable/disable logging. 
+* _LogDateTimeFormat_: This optional attribute overrides the format of the timestamp from the system default (for more details, please see https://msdn.microsoft.com/en-us/library/az4se3k1(v=vs.110).aspx).
 
 ## Thread element
 At least one Thread element should be present within MARunScheduler.
