@@ -8,8 +8,6 @@ marunscheduler /f:<filename>
 
 The 'filename' specifies the path of the XML input file which contains the details of the management agents to be sequenced. You can obtain more information on TechNet about how you define and configure Run Profiles.
 
-To learn more, please see [wiki].
-
 _Enjoy,_
 
 _Søren Granfeldt (http://blog.goverco.com)_
