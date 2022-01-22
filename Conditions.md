@@ -4,7 +4,7 @@
 (to be described)
 
 ### Sample condition element
-The following conditions can be added to an item while constrict that item to only run in the timespan of 7am to 5pm and only when the minutes of the hour is between 00 and 05 or between 30 and 35.
+The following condition - when added to an item - will constrict that item to only run in the timespan of 7am to 5pm and only when the minutes of the hour is between 00 and 05 or between 30 and 35.
 
 ```xml
 <Conditions Operator="And">
