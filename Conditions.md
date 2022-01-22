@@ -1,7 +1,9 @@
 
 > Available from version 1.4.0.0 and on
 
-(to be described)
+By applying conditions to a RunItem , you can limit the scope of that item to only run under certain conditions. This way you can have more items for the same Management Agent in the same XML file. An example of this could be to run a Full Import under certain conditions and run Delta Imports under other conditions.
+
+Conditions for a RunItem can have subconditions with different connditions, allowing you to build very complex conditions for a RunItem. A sample condition for a RunItem could look like this -
 
 ### Sample condition element
 The following condition - when added to an item - will constrict that item to only run in the timespan of 7am to 5pm and only when the minutes of the hour is between 00 and 05 or between 30 and 35.
