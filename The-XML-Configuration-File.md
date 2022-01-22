@@ -37,6 +37,13 @@ At least one Item element should be present within a Thread. Each Item element s
 
 ```xml
 <Item RunAfter="10:00" RunBefore="16:00" RunOnDays="Mon Fri">
+  <Conditions Operator="And">
+    <Condition xsi:type="Between" From="07:00" To="17:00" />
+    <Condition xsi:type="SubCondition" Operator="And">
+      <Condition xsi:type="WithinMinutesSpan" From="00" To="05" />
+      <Condition xsi:type="WithinMinutesSpan" From="30" To="35" />
+    </Condition>
+  </Conditions>
   <Preprocessing>C:\Temp\Pre.cmd</Preprocessing>
   <PreprocessingArguments>/f:user</PreprocessingArguments>
   <MA>AD</MA>
