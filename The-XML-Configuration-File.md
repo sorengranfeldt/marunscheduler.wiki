@@ -4,7 +4,7 @@ A sample XML input file, MARunScheduler.xml is provided with the download and yo
 The MARunScheduler tag must be the root element of each configuration file.
 
 ```xml
-<MARunScheduler Console="true" LogFile="MARunScheduler-{0:yyyyMMdd}.log" EnableLogging="true">`
+<MARunScheduler Console="true" LogFile="MARunScheduler-{0:yyyyMMdd}.log" EnableLogging="true" WMITimeOutSeconds="30">`
   ...
 </MARunScheduler>
 ```
@@ -13,12 +13,13 @@ The MARunScheduler tag must be the root element of each configuration file.
 * _Console_: The 'Console' attribute is mandatory and valid values for Console attribute are "true" and "false" (case-sensitive).
 * _EnableLogging_: This attribute specifies whether or not logging is done. You can set this to 'true' or 'false' (case-sensitive) to enable/disable logging. 
 * _LogDateTimeFormat_: This optional attribute overrides the format of the timestamp from the system default (for more details, please see https://msdn.microsoft.com/en-us/library/az4se3k1(v=vs.110).aspx).
+* _WMITimeOutSeconds_: Sets the global timeout value for WMI connection. This value is inherited to threads and items below, if these do not have their own WMITimeOutSeconds value set. Default value is 600 seconds (10 minutes). This option is valid for version 1.5 and later.
 
 ## Thread element
 At least one Thread element should be present within MARunScheduler.
 
 ```xml
-<Thread LoopIndefinitely="false" RepeatCount="1" Name="AD" RunAfter="01:00" RunBefore="23:59" RunOnDays="Mon Tue Wed Thu Fri" WaitMinutes="0">
+<Thread LoopIndefinitely="false" RepeatCount="1" Name="AD" RunAfter="01:00" RunBefore="23:59" RunOnDays="Mon Tue Wed Thu Fri" WaitMinutes="0" WMITimeOutSeconds="30">
   ...
 </Thread>
 ```
@@ -29,6 +30,8 @@ At least one Thread element should be present within MARunScheduler.
 * _RunOnDays_: This attribute allows you to specify which weekdays this thread executes. Valid day strings are three letter abbreviations, i.e. 'Sun' or 'Mon' or complete weekday names, i.e. 'Thursday' or 'Saturday'. You can specify multiple days, i.e. 'Mon Tue Fri'. If no value is specified the thread is executed on all weekdays. 
 * _LoopIndefinitely_: The attribute 'LoopIndefinitely' can be set to 'true' to make a thread loop continuously until it's stopped / killed. This option is nice when you want to run against a system all the time. If you combine this with the Item option 'OnlyRunIfPendingExports', you can have a near real time export experience against a system. Setting this option to true, overrides the 'RepeatCount' option. Please note that configurations using this option can not use the ClearRunHistory (see below) also as thread will never finish and get to the clearing of run history.
 * _WaitMinutes_: The 'WaitMinutes' value (optional) should be a non-negative integer value in the range of 0 to 120 which pauses the thread between iterations.
+* _WMITimeOutSeconds_: Timeout value for WMI connection for this thread. This value is inherited to items below, if these do not have their own WMITimeOutSeconds value set. Default value is inherited from global setting. This option is valid for version 1.5 and later.
+
 
 You can run another instance of MARunScheduler with a different configuration file if you want to combine the two.
 
@@ -36,7 +39,7 @@ You can run another instance of MARunScheduler with a different configuration fi
 At least one Item element should be present within a Thread. Each Item element specifies information on running on Run Profile.
 
 ```xml
-<Item RunAfter="10:00" RunBefore="16:00" RunOnDays="Mon Fri">
+<Item RunAfter="10:00" RunBefore="16:00" RunOnDays="Mon Fri" WMITimeOutSeconds="30">
   <Conditions Operator="And">
     <Condition xsi:type="Between" From="07:00" To="17:00" />
     <Condition xsi:type="SubCondition" Operator="And">
@@ -77,6 +80,7 @@ At least one Item element should be present within a Thread. Each Item element s
 * _PostprocessingArguments_: The 'PostprocessingArguments' value hold any parameters for the command specified in Postprocessing. This value is optional.
 * _ContinueOnFailure_: The 'ContinueOnFailure' should be either "true" or "false" (case-sensitive). ContinueOnFailure specifies whether the postprocessing command should be executed based on a non-successful management agent run result. ContinueOnFailure and *MA_RUN_RESULT* can be used together to do error handling of MA run results.
 * _ThresholdLimits_: The ThresholdLimits elements lets you specify limits for different pending actions that would result in a profile not being run. For example, you can specify that you only want to import a maximum of 5% deletes (percentage of number of connectors; disconnectors are not included). You may also specify an exact number, i..e. 100 to stop the profile from running if there are more than 100 deletes. You can set threshold limits for import and export add/updates/deletes (see sample abov). This option is valid for version 1.3 and later.
+* _WMITimeOutSeconds_: Timeout value for WMI connection for this item. Default value is inherited from global setting. This option is valid for version 1.5 and later.
 
 In the Postprocessing command and the PostprocessingArgument, the special string *MA_RUN_RESULT* is replaced by the actual MA run result return string before being called. If the Preprocessing or the Postprocessing commands return a non-zero error code, then the thread stops.
 
